@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "laravel-boost": {
+      "command": "php",
+      "args": [
+        "C:/Users/49086444890/zeroTrustProxy-api/artisan",
+        "boost:mcp"
+      ]
+    }
+  }
+}
