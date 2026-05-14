@@ -1,8 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use Closure;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -24,6 +27,7 @@ class ObfuscationMiddleware
                 $token = "@TOKEN_CPF_{$counter}@";
                 $cpfMap[$token] = $matches[0];
                 $counter++;
+
                 return $token;
             }, $prompt);
 
@@ -34,7 +38,7 @@ class ObfuscationMiddleware
 
         $response = $next($request);
 
-        if (!empty($cpfMap) && $response instanceof \Illuminate\Http\JsonResponse) {
+        if (!empty($cpfMap) && $response instanceof JsonResponse) {
             $data = $response->getData(true);
             if (isset($data['reply']) && is_string($data['reply'])) {
                 $reply = $data['reply'];
